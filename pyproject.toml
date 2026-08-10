@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chart-lut-builder"
+version = "0.1.0"
+description = "Train and validate standard .cube 3D LUTs from chart measurements and tone-curve anchors"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "chart-lut-builder contributors" }]
+keywords = ["3d-lut", "cube", "color-chart", "camera-calibration", "delta-e"]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+chart-lut-build = "chart_lut_builder.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/Hower-Lv/chart-lut-builder#readme"
+Issues = "https://github.com/Hower-Lv/chart-lut-builder/issues"
+Source = "https://github.com/Hower-Lv/chart-lut-builder"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chart_lut_builder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
