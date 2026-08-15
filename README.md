@@ -125,13 +125,15 @@ Synthetic performance verifies implementation and interpolation; it is not a cam
 
 This project produces an empirical display transform. It does not prove a manufacturer's internal OETF, ISP order or color matrix. A model fitted under one illuminant, exposure range and camera mode must not be described as universal without independent cross-illuminant and cross-exposure validation.
 
-The original research progression was:
+The current device case study retains one V3 configuration:
 
-- V1: gray-axis tone interpolation + affine linear-sRGB color fit;
-- V2: upstream one-dimensional vertical flat field + refitted tone and color model;
-- V3: upstream per-channel 2D flat field + measured black anchor + `3x9` ridge model + neutral-axis constraint.
+- joint G40 + RAW + HLG inverse tone observations;
+- measured black-point anchoring;
+- upstream per-channel 2D flat-field correction;
+- `3x9` ridge color model with a neutral-axis constraint.
 
-Only the reusable algorithm is published here. Device-specific V1/V2/V3 coefficients and source material remain outside the repository.
+Only the reusable algorithm is published here. Earlier experimental variants,
+device-specific coefficients and source material remain outside the repository.
 
 ## License
 
